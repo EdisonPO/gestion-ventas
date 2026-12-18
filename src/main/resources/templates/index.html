@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Inicio')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+
+<main class="container">
+    <h1 class="h3 mb-1">Panel principal</h1>
+    <p class="text-muted mb-4">Resumen de la información registrada en el sistema.</p>
+
+    <div class="row g-3">
+        <div class="col-md-3">
+            <div class="card tarjeta-resumen">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Clientes</p>
+                    <p class="display-6 mb-2" th:text="${totalClientes}">0</p>
+                    <a th:href="@{/clientes}" class="stretched-link">Gestionar clientes</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card tarjeta-resumen">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Productos</p>
+                    <p class="display-6 mb-2" th:text="${totalProductos}">0</p>
+                    <a th:href="@{/productos}" class="stretched-link">Gestionar inventario</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card tarjeta-resumen">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Proveedores</p>
+                    <p class="display-6 mb-2" th:text="${totalProveedores}">0</p>
+                    <a th:href="@{/proveedores}" class="stretched-link">Gestionar proveedores</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card tarjeta-resumen">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Ventas</p>
+                    <p class="display-6 mb-2" th:text="${totalVentas}">0</p>
+                    <p class="small mb-1">Total vendido: $<span
+                            th:text="${#numbers.formatDecimal(montoVendido, 1, 'COMMA', 2, 'POINT')}">0.00</span></p>
+                    <a th:href="@{/ventas}" class="stretched-link">Gestionar ventas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

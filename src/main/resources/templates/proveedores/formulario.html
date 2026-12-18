@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Proveedores')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+
+<main class="container" style="max-width: 860px;">
+    <h1 class="h3 mb-3" th:text="${proveedor.id == null} ? 'Nuevo proveedor' : 'Editar proveedor'">Nuevo proveedor</h1>
+
+    <form th:action="@{/proveedores/guardar}" th:object="${proveedor}" method="post" novalidate
+          class="row g-3 bg-white p-4 rounded shadow-sm">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="col-md-6">
+            <label class="form-label" for="ruc">RUC</label>
+            <input type="text" class="form-control" th:field="*{ruc}" maxlength="13" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('ruc')}" th:errors="*{ruc}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="razonSocial">Razón social</label>
+            <input type="text" class="form-control" th:field="*{razonSocial}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('razonSocial')}" th:errors="*{razonSocial}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="contacto">Nombre del contacto</label>
+            <input type="text" class="form-control" th:field="*{contacto}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('contacto')}" th:errors="*{contacto}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="telefono">Teléfono</label>
+            <input type="text" class="form-control" th:field="*{telefono}" maxlength="10"
+                   placeholder="022345678 o 0991234567" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="email">Correo electrónico</label>
+            <input type="email" class="form-control" th:field="*{email}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="direccion">Dirección</label>
+            <input type="text" class="form-control" th:field="*{direccion}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}"></div>
+        </div>
+
+        <div class="col-12 d-flex gap-2 mt-2">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a th:href="@{/proveedores}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

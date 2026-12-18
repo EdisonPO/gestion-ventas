@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Ventas')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+
+<main class="container" style="max-width: 860px;">
+    <h1 class="h3 mb-3" th:text="${venta.id == null} ? 'Nueva venta' : 'Editar venta'">Nueva venta</h1>
+
+    <form th:action="@{/ventas/guardar}" th:object="${venta}" method="post" novalidate
+          class="row g-3 bg-white p-4 rounded shadow-sm">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="col-md-6">
+            <label class="form-label" for="numeroFactura">Número de factura</label>
+            <input type="text" class="form-control" th:field="*{numeroFactura}" maxlength="17"
+                   placeholder="001-001-000000001" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('numeroFactura')}" th:errors="*{numeroFactura}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="fecha">Fecha</label>
+            <input type="date" class="form-control" th:field="*{fecha}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="cedulaCliente">Cédula del cliente</label>
+            <input type="text" class="form-control" th:field="*{cedulaCliente}" maxlength="10" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('cedulaCliente')}" th:errors="*{cedulaCliente}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="codigoProducto">Código del producto</label>
+            <input type="text" class="form-control" th:field="*{codigoProducto}" maxlength="20"
+                   placeholder="PRD-001" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('codigoProducto')}" th:errors="*{codigoProducto}"></div>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label" for="cantidad">Cantidad</label>
+            <input type="number" class="form-control" th:field="*{cantidad}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></div>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label" for="precioUnitario">Precio unitario</label>
+            <input type="number" step="0.01" class="form-control" th:field="*{precioUnitario}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('precioUnitario')}" th:errors="*{precioUnitario}"></div>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label" for="metodoPago">Método de pago</label>
+            <select class="form-select" th:field="*{metodoPago}" th:errorclass="is-invalid">
+                <option value="">-- Seleccione --</option>
+                <option th:each="op : ${metodosPago}" th:value="${op}" th:text="${op}"></option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('metodoPago')}" th:errors="*{metodoPago}"></div>
+        </div>
+
+        <div class="col-12">
+            <small class="text-muted">El total se calcula automáticamente: cantidad × precio unitario.</small>
+        </div>
+
+        <div class="col-12 d-flex gap-2 mt-2">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a th:href="@{/ventas}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>
